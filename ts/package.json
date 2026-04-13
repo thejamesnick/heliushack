@@ -1,0 +1,15 @@
+{
+  "name": "helius-pnl",
+  "version": "1.0.0",
+  "description": "Lowest latency SOL PnL algorithm — Helius Speed Run",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "bench": "node --env-file=../.env dist/bench.js",
+    "bundle": "node scripts/bundle.js"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  }
+}

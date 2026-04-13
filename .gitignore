@@ -1,0 +1,22 @@
+# Environment
+.env
+.env.*
+
+# TypeScript
+ts/node_modules/
+ts/dist/
+
+# Go
+go/bin/
+go/*.exe
+
+# Rust
+rust/target/
+
+# Benchmarks output
+*.bench.json
+*.bench.txt
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,52 @@
+HELIUS PNL HACK — TODO
+======================
+HACK #1 — Solana PnL Speed Run Competition
+
+DONE ✅
+-------
+[x] Read competition brief
+[x] Research getTransactionsForAddress API
+[x] Write SPEC.md — algorithm design + strategy
+[x] Write ALGORITHM.md — pseudocode source of truth
+[x] Write WHY.md — language strategy
+[x] Lock performance targets (HACK: ~230ms, Physics floor: ~175ms)
+
+TODO 📋
+--------
+PHASE 1 — TypeScript
+[ ] Get Helius API key + add to .env
+[ ] Scaffold TS project (package.json, tsconfig, src/pnl.ts)
+[ ] Implement gTFA wrapper (single fetch, keep-alive)
+[ ] Implement PnL computation from transaction data
+[ ] Implement probe phase (3 parallel requests)
+[ ] Implement classify + adaptive fetch strategy
+[ ] Implement parallel chunked fetch
+[ ] Benchmark against 3 wallet profiles (sparse, busy, periodic)
+[ ] Optimize TS until we hit the floor or can't go lower
+[ ] At physics floor? → submit TS. Above floor? → move to Go
+
+PHASE 2 — Go (only if TS above physics floor)
+[ ] Scaffold Go project
+[ ] Port algorithm from ALGORITHM.md
+[ ] Benchmark + optimize to floor
+[ ] Faster than TS? → submit Go. Still above floor? → move to Rust
+
+PHASE 3 — Rust (only if Go above physics floor)
+[ ] Scaffold Rust project
+[ ] Port algorithm from ALGORITHM.md
+[ ] Benchmark + optimize to floor
+[ ] Submit this
+
+FINAL
+[ ] Test on real addresses (busy, sparse, periodic)
+[ ] Write HACKLEARN.md
+[ ] Write X thread (content/hack-1-helius-pnl.md)
+[ ] Submit as gist
+
+NOTES 📝
+---------
+- RPC only, no indexing, no cached state
+- Must compute SOL PnL correctly — speed without correctness = disqualified
+- Winner = lowest average latency across all 3 profiles
+- Submit via DM or reply to announcement tweet
+- Optimize each language to its floor before moving to next
